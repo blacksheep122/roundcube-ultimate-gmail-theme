@@ -1,5 +1,5 @@
 // Reading pane, Gmail style: Reply / Reply all / Forward buttons under the message
-// (message.html) and attachments as cards with a download button.
+// (message.html) and attachments as compact rows with a download button.
 //
 // In the preview pane the message is a framed page; core's own toolbar for it lives in the parent
 // window, where the list selection is. The buttons therefore run the command in the parent when
@@ -21,35 +21,25 @@ function commandTarget(rc) {
   return rc;
 }
 
-// file-type glyph for a card, from the class core puts on each <li> ("application pdf", "image png")
-function glyphFor(li) {
-  if (li.classList.contains('image')) return 'ico-image';
-  if (li.classList.contains('pdf')) return 'ico-picture-as-pdf';
-  if (li.classList.contains('text') || li.classList.contains('msword')) return 'ico-description';
-  return 'ico-attachment';
-}
-
 function decorateAttachments(rc) {
   const list = document.getElementById('attachment-list');
   if (!list) return;
   for (const li of list.querySelectorAll(':scope > li')) {
-    if (li.dataset.gmCard) continue;
-    li.dataset.gmCard = '1';
+    if (li.dataset.gmAttachment) continue;
+    li.dataset.gmAttachment = '1';
     const part = (li.id || '').replace(/^attach/, '');
-    const preview = document.createElement('span');
-    preview.className = 'gm-att-preview';
-    preview.setAttribute('aria-hidden', 'true');
-    preview.innerHTML = `<i class="ico ${glyphFor(li)}"></i>`;
-    li.prepend(preview);
     // (the skin boots before rcmail.init() enables commands; core checks the command on click)
     if (!part) continue;
     const dl = document.createElement('button');
     dl.type = 'button';
-    dl.className = 'gm-icon-btn gm-att-download';
+    dl.className = 'gm-btn gm-btn-tonal gm-att-download';
     const name = li.querySelector('.attachment-name')?.textContent || '';
     dl.title = label('download', 'Download');
     dl.setAttribute('aria-label', `${dl.title} ${name}`.trim());
     dl.innerHTML = '<i class="ico ico-download" aria-hidden="true"></i>';
+    const text = document.createElement('span');
+    text.textContent = dl.title;
+    dl.append(text);
     dl.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
