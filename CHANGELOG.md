@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## Unreleased
 
+### Added
+
+- Optional `attachment_indicator` companion plugin: message-list paperclips are corrected from the
+  IMAP `BODYSTRUCTURE`, so `multipart/mixed` messages without file parts no longer look like they
+  have attachments. The plugin is deployed with the skin and must be enabled in Roundcube's plugin
+  configuration.
+
 ### Fixed
 
 - Compose options (return receipt, delivery status notification, formatting, priority and save-to

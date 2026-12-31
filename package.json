@@ -29,7 +29,8 @@
     "test": "node tests/probe-refine.mjs",
     "deploy": "bash tools/deploy.sh",
     "check": "npm-run-all -s lint build",
-    "pwa": "node tools/build-pwa.mjs"
+    "pwa": "node tools/build-pwa.mjs",
+    "test:php": "php tests/attachment-indicator.php"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
