@@ -36,6 +36,38 @@ class gm_avatars extends rcube_plugin
     {
         $this->register_action('plugin.gm_avatars.photo', [$this, 'photo']);
         $this->add_hook('startup', [$this, 'startup']);
+        $this->add_hook('contact_photo', [$this, 'contact_photo_hook']);
+    }
+
+    /**
+     * Feed the cascade into Roundcube's own contact-photo endpoint, so the
+     * message preview header (and everywhere else core renders contactphoto)
+     * shows the same image as the list without any frontend probing.
+     *
+     * @param array $args Hook arguments: record, email, data
+     *
+     * @return array
+     */
+    public function contact_photo_hook($args)
+    {
+        if (!empty($args['data'])) {
+            return $args; // a real contact photo always wins
+        }
+
+        $email = strtolower(trim((string) ($args['email'] ?? '')));
+
+        if (!self::valid_email($email)) {
+            return $args;
+        }
+
+        // the address book was already searched by core; favicon and gravatar are left
+        $image = $this->domain_favicon($email) ?? $this->gravatar($email);
+
+        if ($image !== null) {
+            $args['data'] = $image[1];
+        }
+
+        return $args;
     }
 
     /**
