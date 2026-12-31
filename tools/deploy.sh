@@ -13,10 +13,11 @@ mkdir -p "$DEST"
 rsync -a --delete --exclude '.git*' --exclude '*.map' skin/ "$DEST/"
 echo "deploy: skin → $DEST ($(du -sh "$DEST" | cut -f1))"
 
-PLUGIN=attachment_indicator
-if [ -d "plugins/$PLUGIN" ]; then
-  PDEST="$RC/plugins/$PLUGIN"
-  mkdir -p "$PDEST"
-  rsync -a --delete --exclude '.git*' "plugins/$PLUGIN/" "$PDEST/"
-  echo "deploy: plugin → $PDEST (enable '$PLUGIN' in config/config.inc.php)"
-fi
+for PLUGIN in attachment_indicator gm_avatars; do
+  if [ -d "plugins/$PLUGIN" ]; then
+    PDEST="$RC/plugins/$PLUGIN"
+    mkdir -p "$PDEST"
+    rsync -a --delete --exclude '.git*' "plugins/$PLUGIN/" "$PDEST/"
+    echo "deploy: plugin → $PDEST (enable '$PLUGIN' in config/config.inc.php)"
+  fi
+done
