@@ -125,6 +125,13 @@
     font-weight: 700;
   }
 
+  html.dark-mode table.messagelist:not(.records-table) > tbody > tr.unread td.subject > .fromto,
+  html.dark-mode table.messagelist:not(.records-table) > tbody > tr.unread td.subject > .subject {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+
   table.messagelist:not(.records-table) > tbody > tr:hover {
     box-shadow: var(--shadow-row-hover);
     z-index: 1;
@@ -545,6 +552,10 @@
       padding-inline-end: 32px;
       font-weight: 400;
       color: var(--color-on-surface-variant);
+    }
+
+    html.dark-mode table.messagelist:not(.records-table) > tbody > tr.unread td.subject > .subject {
+      text-decoration: none;
     }
 
     table.messagelist:not(.records-table) td.subject > .date {

@@ -4,6 +4,21 @@ All notable changes to the Ultimate Gmail Theme for Roundcube are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Fixed
+
+- Compose options (return receipt, delivery status notification, formatting, priority and save-to
+  folder) are associated with the compose form and are submitted when sending or saving (#31).
+- Dark mode makes unread rows easier to distinguish by underlining the sender and subject on wide
+  layouts (#32).
+
+### Documentation
+
+- Clarified that the optional `gm_core` and `gm_avatars` companion plugins are not currently
+  published and are not required (#34).
+- Added a security policy pointing reporters to GitHub private vulnerability reporting (#3).
+
 ## 0.2.0 - 2026-12-06
 
 Closer to today's Gmail, right-to-left languages, and the fixes from the

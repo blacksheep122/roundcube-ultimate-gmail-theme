@@ -134,8 +134,9 @@ sending row) and `plugin-overrides.css` (unlayered, see above).
 
 ## Companion plugins
 
-The skin degrades gracefully without them; when installed they only add `rcmail.env` entries and
-actions the skin's modules look for.
+`gm_core` and `gm_avatars` are separate companion projects and are not currently published as
+installable plugins. The skin degrades gracefully without them; if they become available, they only
+add `rcmail.env` entries and actions the skin's modules look for.
 
 - **gm_core** — `env.gm_apps` (sanitised label/url/icon/color/target) → `apps.js` appends tiles to
   the launcher card; `env.gm_ai {enabled, ops}` → `ai.js` adds the compose AI menu (`#ai-menu`,

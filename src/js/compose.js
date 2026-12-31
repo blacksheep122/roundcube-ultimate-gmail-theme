@@ -8,6 +8,32 @@ import { isRtl } from './dir.js';
 const html = document.documentElement;
 const label = (n) => (window.rcmail?.get_label ? rcmail.get_label(n) : n);
 
+const associateComposeOptions = () => {
+  const form = document.querySelector('form[name="form"]');
+  const menu = document.getElementById('compose-options-menu');
+  if (!form || !menu) return;
+  if (!form.id) form.id = 'gm-compose-form';
+
+  const attachField = (field) => {
+    if (!field.closest('form') && !field.getAttribute('form')) {
+      field.setAttribute('form', form.id);
+    }
+  };
+  const attach = (root) => {
+    if (root.matches?.('input, select, textarea')) attachField(root);
+    root.querySelectorAll?.('input, select, textarea').forEach(attachField);
+  };
+
+  attach(menu);
+  new MutationObserver((mutations) => {
+    for (const mutation of mutations) {
+      for (const node of mutation.addedNodes) {
+        if (node.nodeType === 1) attach(node);
+      }
+    }
+  }).observe(menu, { childList: true, subtree: true });
+};
+
 export const compose = {
   show_header(name) {
     const row = document.getElementById(`compose_${name}`);
@@ -75,6 +101,8 @@ export const compose = {
     if (ssLabel) ssLabel.textContent = ssLabel.textContent.replace(/^[^\p{L}\p{N}]+/u, '').trim();
     const rc = window.rcmail;
     if (!rc || rc.env.action !== 'compose') return;
+
+    associateComposeOptions();
 
     // Gmail's "Subject" placeholder, in the user's language (the field's own hidden label)
     const subject = document.getElementById('compose-subject');

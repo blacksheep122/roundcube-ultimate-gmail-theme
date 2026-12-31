@@ -40,8 +40,7 @@ By **[Ahmed Nefzaoui](https://github.com/anefzaoui)** · `roundcube-ultimate-gma
 - 📇 **Contacts** — letter avatars, contact forms, photo upload/removal and address-book navigation.
 - 🧩 **Plugin styling** — integrations for labels, snoozing, scheduled sending, filters and more when their plugins are installed.
 - ⌨️ **Keyboard shortcuts** — Gmail's keys for compose, search, moving through the list, archive, delete, reply and more; press ? for the list and the on/off switch.
-- 🪄 **Optional AI tools** — compose assistance and message summaries through the separate `gm_core` companion plugin.
-- 🖼️ **Optional sender photos** — contact photos and additional avatar sources through the separate `gm_avatars` plugin.
+- 🪄 **Forward-compatible companion hooks** — optional AI tools, launcher apps and sender photos activate only if the separate `gm_core` and `gm_avatars` plugins are present. Those companion plugins are not currently published and are not required.
 
 > **📚 New here?** Start with [installation](#installation) and [getting started](#getting-started).
 > The [feature tour](#features-in-depth) explains the interface; [architecture](docs/ARCHITECTURE.md)
@@ -201,8 +200,11 @@ compatibility with every Elastic plugin or version.
 | `gm_core`                  | Configurable launcher apps, AI composition tools and message summaries.          |
 | `gm_avatars`               | Sender photo integration, with optional avatar sources configured in the plugin. |
 
-AI requests need a configured provider through `gm_core`; provider availability and costs depend
-on that configuration. The theme can be used without the companion plugins.
+`gm_core` and `gm_avatars` are separate companion projects. They are **not currently published as
+installable plugins**; the theme only includes forward-compatible integration hooks for them. You do
+not need either plugin: without them, the companion controls stay hidden and all regular theme features
+continue to work. AI requests would need a configured provider through `gm_core` if that plugin becomes
+available; provider availability and costs would depend on that configuration.
 
 ---
 
@@ -292,6 +294,7 @@ CPU quota and low process/I/O priority. Apply the same limits to the standalone 
 | [Architecture](docs/ARCHITECTURE.md)    | Component structure, CSS layers and Roundcube contracts.     |
 | [UI audit](docs/UI-AUDIT-2026-09-11.md) | Reviewed layouts, functional checks and verification limits. |
 | [Bug log](docs/BUGS.md)                 | Fixed issues and outstanding follow-ups.                     |
+| [Security policy](SECURITY.md)          | Private vulnerability-reporting instructions.                |
 | [Changelog](CHANGELOG.md)               | Changes per release, newest first.                           |
 
 ## Status and compatibility

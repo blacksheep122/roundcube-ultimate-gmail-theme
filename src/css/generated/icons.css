@@ -139,6 +139,11 @@
 .ico-description::before { content: '\e873'; }
 .ico-picture-as-pdf::before { content: '\e415'; }
 .ico-code::before { content: '\e86f'; }
+.ico-strikethrough-s::before { content: '\e257'; }
+.ico-format-h1::before { content: '\f85d'; }
+.ico-format-h2::before { content: '\f85e'; }
+.ico-format-h3::before { content: '\f85f'; }
+.ico-format-h4::before { content: '\f860'; }
 .ico-snooze::before { content: '\e046'; }
 .ico-alarm::before { content: '\e855'; }
 .ico-contact-page::before { content: '\f22e'; }
@@ -291,6 +296,11 @@
   --ico-description: '\e873';
   --ico-picture-as-pdf: '\e415';
   --ico-code: '\e86f';
+  --ico-strikethrough-s: '\e257';
+  --ico-format-h1: '\f85d';
+  --ico-format-h2: '\f85e';
+  --ico-format-h3: '\f85f';
+  --ico-format-h4: '\f860';
   --ico-snooze: '\e046';
   --ico-alarm: '\e855';
   --ico-contact-page: '\f22e';
