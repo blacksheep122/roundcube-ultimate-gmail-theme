@@ -81,7 +81,7 @@ class gm_avatars extends rcube_plugin
     {
         $rcmail = rcmail::get_instance();
 
-        if ($rcmail->output && $rcmail->output->type === 'html' && !$rcmail->output->ajax) {
+        if ($rcmail->output && $rcmail->output->type === 'html' && !$rcmail->output->ajax_call) {
             $rcmail->output->set_env('gm_avatars', [
                 'url' => $rcmail->url(['_action' => 'plugin.gm_avatars.photo']),
             ]);
@@ -211,6 +211,37 @@ class gm_avatars extends rcube_plugin
     }
 
     /**
+     * Normalize a contact record's photo field to raw binary, mirroring core:
+     * backends may return it as a plain string, an array with the binary in the
+     * first element, or base64-encoded text (rcube vcard imports store it encoded).
+     *
+     * @param mixed $photo Value of the record's photo field
+     *
+     * @return string|null Raw image binary or null
+     */
+    public static function decode_photo_data($photo): ?string
+    {
+        if (is_array($photo)) {
+            $photo = $photo['data'] ?? reset($photo);
+        }
+
+        if (!is_string($photo) || $photo === '') {
+            return null;
+        }
+
+        // core's heuristic: pure base64 alphabet means encoded data
+        if (!preg_match('![^a-z0-9/=+-]!i', $photo)) {
+            $decoded = base64_decode($photo, true);
+
+            if ($decoded !== false) {
+                return $decoded;
+            }
+        }
+
+        return $photo;
+    }
+
+    /**
      * Photo of the contact from any configured address book.
      *
      * @return array{0:string,1:string}|null [content-type, binary]
@@ -221,26 +252,22 @@ class gm_avatars extends rcube_plugin
 
         foreach ((array) $rcmail->get_address_sources() as $source) {
             try {
-                $abook = $rcmail->get_address_book($source);
+                $abook = $rcmail->get_address_book($source['id']);
 
                 if (!$abook) {
                     continue;
                 }
 
-                $result = $abook->search(['email'], $email, true, true);
+                $result = $abook->search(['email'], $email, 1, true, true, 'photo');
 
                 if (!$result || $result->count === 0) {
                     continue;
                 }
 
-                while ($record = $result->next()) {
-                    $photo = $record['photo'] ?? null;
+                foreach ($result as $record) {
+                    $photo = self::decode_photo_data($record['photo'] ?? null);
 
-                    if (is_array($photo)) {
-                        $photo = $photo['data'] ?? reset($photo);
-                    }
-
-                    if (is_string($photo) && ($type = self::image_type($photo)) !== null) {
+                    if ($photo !== null && ($type = self::image_type($photo)) !== null) {
                         return [$type, $photo];
                     }
                 }

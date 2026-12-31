@@ -85,6 +85,16 @@ check('expired negative returns null', null, gm_avatars::cache_unserialize($raw,
 check('garbage cache content returns null', null, gm_avatars::cache_unserialize('no-newline-here', $now));
 check('broken meta returns null', null, gm_avatars::cache_unserialize("{broken\nbody", $now));
 
+// photo data normalization (contact photos may be arrays, raw binary or base64)
+check('photo raw binary passthrough', $png, gm_avatars::decode_photo_data($png));
+check('photo base64 decoded', $png, gm_avatars::decode_photo_data(base64_encode($png)));
+check('photo array with data key', $png, gm_avatars::decode_photo_data(['data' => $png]));
+check('photo plain array first element', $png, gm_avatars::decode_photo_data([$png]));
+check('photo base64 inside array', $png, gm_avatars::decode_photo_data([base64_encode($png)]));
+check('photo null rejected', null, gm_avatars::decode_photo_data(null));
+check('photo empty string rejected', null, gm_avatars::decode_photo_data(''));
+check('photo non-string rejected', null, gm_avatars::decode_photo_data(42));
+
 if ($failures) {
     exit(1);
 }
