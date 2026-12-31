@@ -12,6 +12,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   folder) are associated with the compose form and are submitted when sending or saving (#31).
 - Dark mode makes unread rows easier to distinguish by underlining the sender and subject on wide
   layouts (#32).
+- Message attachments are shown below the message header links, before the message body, matching
+  Elastic's placement.
 
 ### Documentation
 

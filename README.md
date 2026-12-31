@@ -31,7 +31,7 @@ By **[Ahmed Nefzaoui](https://github.com/anefzaoui)** · `roundcube-ultimate-gma
 - 🌍 **Right-to-left languages** — Arabic, Hebrew, Persian and Urdu get a mirrored layout: navigation on the right, compose window on the left, mirrored arrows and reply icons; each message reads in its own direction.
 - ✍️ **Floating compose window** — minimize, expand and keep your inbox in view while writing.
 - 💾 **Draft-aware closing** — save, discard or keep editing; a failed save leaves your message open.
-- ↩️ **Reply where you read** — Reply, Reply all and Forward buttons under each message, and attachments as cards with a download button.
+- ↩️ **Reply where you read** — Reply, Reply all and Forward buttons under each message, and attachments as cards with a download button below the message header.
 - 👥 **Recipient chips and contact picker** — autocomplete and explicit To, Cc and Bcc selection.
 - 👆 **Phone-first touches** — an extended Compose button on the list, and tap a sender's avatar to select messages.
 - 🎨 **Rich-text composition** — formatting controls, link and image dialogs, signatures and spellcheck language selection.

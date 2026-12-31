@@ -1,12 +1,10 @@
-/* Reading pane, Gmail style (reading-actions.js + message.html): attachments as cards under the
-   message body, then Reply / Reply all / Forward as outlined pill buttons. Logical properties
-   only, so the whole block mirrors in right-to-left languages. */
+/* Reading pane (reading-actions.js + message.html): attachments as cards below the message
+   header links, as in Elastic, then Reply / Reply all / Forward as outlined pill buttons.
+   Logical properties only, so the whole block mirrors in right-to-left languages. */
 @layer components {
-  /* attachments go under the body, after a divider, like Gmail */
+  /* .leftcol precedes .rightcol in the DOM; keep that order so attachments appear above the body */
   #message-content .leftcol {
-    order: 2;
-    padding-block-start: 16px;
-    border-block-start: 1px solid var(--color-outline-variant);
+    order: 0;
   }
 
   #message-content #attachment-list {
