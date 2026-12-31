@@ -9,9 +9,9 @@ abstract class rcube_plugin
 
 require dirname(__DIR__) . '/plugins/attachment_indicator/attachment_indicator.php';
 
-function leaf_part(string $type, string $subtype, $params = null, $disposition = null): array
+function leaf_part(string $type, string $subtype, $params = null, $disposition = null, $content_id = null): array
 {
-    $part = [$type, $subtype, $params, null, null, 'base64', 1000];
+    $part = [$type, $subtype, $params, $content_id, null, 'base64', 1000];
 
     if ($type === 'text') {
         $part[] = 10; // line count
@@ -106,6 +106,58 @@ check_part(
         'mixed',
         $plain,
         leaf_part('application', 'pdf', null, ['attachment', ['filename*0*', 'utf-8\'\'file.pdf']])
+    ),
+    true
+);
+
+check_part(
+    'inline images with name/filename in multipart/related (pz.gov.pl notification)',
+    multipart_part(
+        'mixed',
+        multipart_part(
+            'related',
+            $html,
+            leaf_part('image', 'jpeg', ['name', 'inline'], ['inline', ['filename', 'inline']], '<logopz>'),
+            leaf_part('image', 'png', ['name', 'inline'], ['inline', ['filename', 'inline']], '<logomc>')
+        )
+    ),
+    false
+);
+
+check_part(
+    'image with Content-ID and no disposition in multipart/related',
+    multipart_part(
+        'mixed',
+        multipart_part('related', $html, leaf_part('image', 'png', ['name', 'logo.png'], null, '<logo>'))
+    ),
+    false
+);
+
+check_part(
+    'inline-disposition file directly in multipart/mixed is still embedded content',
+    multipart_part(
+        'mixed',
+        $plain,
+        leaf_part('image', 'jpeg', ['name', 'photo.jpg'], ['inline', ['filename', 'photo.jpg']])
+    ),
+    false
+);
+
+check_part(
+    'real attachment alongside inline images',
+    multipart_part(
+        'mixed',
+        multipart_part('related', $html, leaf_part('image', 'jpeg', ['name', 'inline'], ['inline', ['filename', 'inline']], '<logopz>')),
+        leaf_part('application', 'pdf', null, ['attachment', ['filename', 'document.pdf']])
+    ),
+    true
+);
+
+check_part(
+    'attachment-disposition part inside multipart/related still counts',
+    multipart_part(
+        'mixed',
+        multipart_part('related', $html, leaf_part('application', 'pdf', null, ['attachment', ['filename', 'document.pdf']], '<doc>'))
     ),
     true
 );

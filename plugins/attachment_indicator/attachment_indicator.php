@@ -204,6 +204,21 @@ class attachment_indicator extends rcube_plugin
             return true;
         }
 
+        // Explicit inline parts are embedded body content (e.g. cid: images in
+        // HTML mail), even when they carry a name/filename parameter.
+        if ($disposition === 'inline') {
+            return false;
+        }
+
+        // Parts with a Content-ID inside multipart/related are embedded
+        // resources referenced by the HTML body, not file attachments.
+        if (
+            $parent_type === 'multipart/related'
+            && isset($part[3]) && is_string($part[3]) && $part[3] !== ''
+        ) {
+            return false;
+        }
+
         if (self::has_name_parameter($params) || self::has_name_parameter($disposition_params)) {
             return true;
         }
@@ -318,7 +333,21 @@ class attachment_indicator extends rcube_plugin
             return false;
         }
 
-        if (($part->disposition ?? '') === 'attachment' || !empty($part->filename)) {
+        if (($part->disposition ?? '') === 'attachment') {
+            return true;
+        }
+
+        // Inline parts are embedded body content, not file attachments.
+        if (($part->disposition ?? '') === 'inline') {
+            return false;
+        }
+
+        // Content-ID parts in multipart/related are embedded resources.
+        if ($parent_type === 'multipart/related' && !empty($part->content_id)) {
+            return false;
+        }
+
+        if (!empty($part->filename)) {
             return true;
         }
 

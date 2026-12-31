@@ -1,0 +1,21 @@
+<?php
+
+// gm_avatars configuration — copy to config.inc.php inside this plugin directory
+// to override the defaults.
+
+// URL template of the favicon service; %s is replaced with the sender domain.
+// The plugin only ever contacts this fixed host, never sender-controlled servers.
+$config['gm_avatars_icon_service'] = 'https://icons.duckduckgo.com/ip3/%s.ico';
+
+// Whether to fall back to gravatar.com for addresses without a domain favicon.
+$config['gm_avatars_gravatar'] = true;
+
+// Domains that never get a favicon lookup: a freemail provider logo next to every
+// sender carries no information, and gravatar is the better source there.
+$config['gm_avatars_freemail_domains'] = [
+    'gmail.com', 'googlemail.com', 'outlook.com', 'hotmail.com', 'live.com',
+    'yahoo.com', 'icloud.com', 'me.com', 'aol.com', 'proton.me', 'protonmail.com',
+    'wp.pl', 'onet.pl', 'interia.pl', 'o2.pl', 'op.pl', 'poczta.fm', 'gazeta.pl',
+    'vp.pl', 'tlen.pl', 'biznes.onet.pl', 'int.pl', 'gmx.com', 'gmx.net',
+    'zoho.com', 'yandex.com', 'mail.com', 'fastmail.com',
+];
